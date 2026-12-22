@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrimeSync Research — IU8LMC</title>
+<meta name="description" content="PrimeSync V19 in Decodium: Costas trova il segnale, PrimeSync riprova quelli che Costas aveva quasi trovato.">
+<style>
+:root{--bg:#070b14;--panel:#0d1424;--panel2:#111b30;--ink:#e8eef7;--muted:#9fb0c7;--accent:#ffb340;--accent2:#37d0c4;--red:#ff5a5a;--line:#22314d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.6}
+a{color:var(--accent2)}a:hover{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(1000px 420px at 50% -120px,#16305a 0%,var(--bg) 65%)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-family:Helvetica,Arial,sans-serif;font-size:15px}
+nav .links a{margin-right:18px;text-decoration:none;color:var(--muted)}nav .links a:hover{color:var(--accent)}
+.lang button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:6px 16px;cursor:pointer;font-size:15px}
+.lang button.on{background:var(--accent);color:#1a1200;border-color:var(--accent);font-weight:bold}
+.hero{text-align:center;padding:34px 0 10px}
+h1{font-size:56px;margin:0;letter-spacing:1px}h1 .p{color:var(--accent)}
+.sub{font-size:22px;color:var(--muted);max-width:720px;margin:14px auto 6px}
+.call{font-family:Helvetica,Arial,sans-serif;color:var(--accent2);letter-spacing:2px;font-size:14px;text-transform:uppercase}
+.waterfall{margin:26px auto 34px;max-width:820px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#05080f}
+.waterfall svg{display:block;width:100%;height:auto}
+section{padding:38px 0 6px}
+h2{font-size:32px;border-bottom:2px solid var(--accent);display:inline-block;padding-bottom:4px;margin:0 0 18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 26px;margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:40px}}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--accent);font-family:Helvetica,Arial,sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+code{background:#0a1120;border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:15px;color:var(--accent)}
+pre{background:#0a1120;border:1px solid var(--line);border-radius:10px;padding:16px;overflow-x:auto}
+pre code{border:0;background:none;padding:0}
+.btn{display:inline-block;background:var(--accent);color:#1a1200;font-family:Helvetica,Arial,sans-serif;font-weight:bold;text-decoration:none;padding:12px 24px;border-radius:26px;margin:8px 10px 8px 0}
+.btn.alt{background:transparent;color:var(--accent2);border:1px solid var(--accent2)}
+video{width:100%;border-radius:12px;border:1px solid var(--line);background:#000}
+.note{color:var(--muted);font-size:16px}
+.tones{font-family:Helvetica,Arial,sans-serif;font-size:30px;letter-spacing:6px;text-align:center;color:var(--accent);margin:10px 0}
+footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;color:var(--muted);font-size:16px;text-align:center}
+[data-en]{display:none}body.en [data-it]{display:none}body.en [data-en]{display:revert}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav>
+<div class="links">
+<a href="#cosa" data-it>Cos'è</a><a href="#cosa" data-en>What it is</a>
+<a href="#confronto" data-it>Confronto</a><a href="#confronto" data-en>Comparison</a>
+<a href="#riemann">Riemann</a>
+<a href="#video">Video</a>
+<a href="#download">Download</a>
+</div>
+<div class="lang"><button id="bit" class="on" onclick="setLang('it')">Italiano</button> <button id="ben" onclick="setLang('en')">English</button></div>
+</nav>
+<div class="hero">
+<div class="call">Decodium 4.0 Core Shannon · FT8</div>
+<h1><span class="p">Prime</span>Sync Research</h1>
+<p class="sub" data-it>Costas trova il segnale. PrimeSync riprova quelli che Costas aveva quasi trovato.</p>
+<p class="sub" data-en>Costas finds the signal. PrimeSync retries the ones Costas almost found.</p>
+<div class="tones">3 · 1 · 4 · 0 · 6 · 5 · 2</div>
+<div class="waterfall" aria-hidden="true">
+<svg viewBox="0 0 820 210" xmlns="http://www.w3.org/2000/svg">
+<rect width="820" height="210" fill="#05080f"/>
+<g id="noise"></g>
+<g fill="#ffb340">
+<!-- three Costas blocks: tones 3 1 4 0 6 5 2 -->
+<g id="b1"></g><g id="b2"></g><g id="b3"></g>
+</g>
+<text x="410" y="198" fill="#9fb0c7" font-family="Helvetica,Arial" font-size="13" text-anchor="middle">waterfall FT8 — i tre blocchi Costas / the three Costas blocks</text>
+</svg>
+</div>
+</div>
+</div></header>
+
+<main class="wrap">
+
+<section id="cosa">
+<h2 data-it>Cos'è PrimeSync</h2><h2 data-en>What PrimeSync is</h2>
+<div data-it>
+<p>Ogni trasmissione FT8 porta tre blocchi di sincronismo Costas, all'inizio, in mezzo e alla fine: la melodia di sette toni <strong>3-1-4-0-6-5-2</strong>, che non si allinea mai con se stessa spostata. Il ricevitore la cerca nel waterfall e trova insieme tempo e frequenza.</p>
+<p>Il punteggio classico somma solo le potenze e <strong>butta via la fase</strong>. Con deriva di frequenza o fading, un segnale vero può restare sotto soglia: candidato trovato, CRC sbagliato, messaggio perso. Sono i <em>quasi-decodificati</em>.</p>
+<p><strong>PrimeSync V19</strong> è un secondo tentativo selettivo, opt-in, che non tocca né la sequenza Costas né il percorso normale: raccoglie gli scartati per CRC con 6–14 riscontri Costas, ne riprova al massimo 48 in circa mezzo secondo, in un processo isolato, con un punteggio coerente che usa la fase: chiede se i tre blocchi raccontano la stessa storia di fase, con una deriva plausibile. Poi LDPC più forte, e aggiunge solo messaggi nuovi.</p>
+</div>
+<div data-en>
+<p>Every FT8 transmission carries three Costas sync blocks — start, middle, end — the seven-tone melody <strong>3-1-4-0-6-5-2</strong>, which never aligns with itself when shifted. The receiver searches for it in the waterfall and finds time and frequency together.</p>
+<p>The classic score sums power only and <strong>throws phase away</strong>. With frequency drift or fading, a real signal can stay below threshold: candidate found, CRC failed, message lost. These are the <em>almost-decoded</em>.</p>
+<p><strong>PrimeSync V19</strong> is a selective, opt-in second attempt that touches neither the Costas sequence nor the normal path: it collects CRC-rejected candidates with 6–14 Costas matches, retries at most 48 of them in about half a second, in an isolated process, with a coherent score that uses phase — asking whether the three blocks tell the same phase story, with a plausible drift. Then stronger LDPC, and only new messages are added.</p>
+</div>
+</section>
+
+<section id="confronto">
+<h2 data-it>Costas e PrimeSync, a confronto</h2><h2 data-en>Costas vs PrimeSync</h2>
+<table>
+<tr><th></th><th data-it>Costas classico</th><th data-en>Classic Costas</th><th>PrimeSync V19</th></tr>
+<tr><td data-it>Sequenza toni</td><td data-en>Tone sequence</td><td>3-1-4-0-6-5-2</td><td data-it>la stessa</td><td data-en>the same</td></tr>
+<tr><td data-it>Punteggio</td><td data-en>Score</td><td data-it>somma delle potenze, fase buttata via</td><td data-en>power sum, phase discarded</td><td data-it>log-verosimiglianza coerente di fase, 17 pendenze, Bessel I₀</td><td data-en>coherent phase log-likelihood, 17 slopes, Bessel I₀</td></tr>
+<tr><td data-it>Candidati</td><td data-en>Candidates</td><td data-it>tutti</td><td data-en>all</td><td data-it>solo scartati CRC con 6–14 riscontri, max 48</td><td data-en>CRC-rejected only, 6–14 matches, max 48</td></tr>
+<tr><td data-it>Attivazione</td><td data-en>Activation</td><td data-it>sempre</td><td data-en>always</td><td data-it>opt-in, FT8, profondità ≥ 4</td><td data-en>opt-in, FT8, depth ≥ 4</td></tr>
+<tr><td data-it>Costo e rischio</td><td data-en>Cost and risk</td><td data-it>perdere segnali al limite</td><td data-en>losing borderline signals</td><td data-it>≤ ~500 ms isolati; falsi positivi da misurare</td><td data-en>≤ ~500 ms isolated; false positives to be measured</td></tr>
+</table>
+<p class="note" data-it>Onestà prima di tutto: PrimeSync è un'invenzione tecnica da dimostrare con le misure, non una scoperta scientifica e non una sequenza di numeri primi. La prova A/B sugli stessi audio, PrimeSync acceso/spento, è in corso: guadagnate, perse e false, per SNR e deriva.</p>
+<p class="note" data-en>Honesty first: PrimeSync is a technical invention to be proven by measurement, not a scientific discovery and not a sequence of prime numbers. The A/B test on identical audio, PrimeSync on/off, is in progress: gained, lost and false decodes, by SNR and drift.</p>
+</section>
+
+<section id="riemann">
+<h2 data-it>La variante Riemann, opt-in</h2><h2 data-en>The Riemann variant, opt-in</h2>
+<div data-it>
+<p>Nel PrimeSync originale di Riemann non c'era niente: il nome richiamava l'idea, la matematica dei primi non era dentro. Ora c'è una variante vera, recintata e verificabile: la griglia delle 17 pendenze di fase, normalmente uniforme, può usare le <strong>spaziature dei primi zeri non banali della funzione zeta</strong>, normalizzate e specchiate. Si attiva solo con <code>DECODIUM_FT8_PRIMESYNC_RIEMANN=1</code>; spenta, il punteggio è bit-per-bit identico a prima.</p>
+<p>Test Monte Carlo, 40.000 prove per classe, uniforme contro Riemann sugli stessi dati: differenza quasi nulla, AUC entro 0,001, leggermente a favore Riemann tranne derive grandi. Piccolo, non un miracolo — ma non perde pur essendo più rada vicino a zero. La condizione per tenerla è la prova A/B FT8 a tre condizioni: spento, V19 uniforme, V19+Riemann. Se lì non guadagna a falsi positivi pari, si rimuove e lo si dice.</p>
+</div>
+<div data-en>
+<p>The original PrimeSync contained no Riemann at all: the name evoked the idea, the mathematics of primes was not inside. Now there is a real variant, fenced and verifiable: the grid of 17 phase slopes, normally uniform, can use the <strong>spacings of the first non-trivial zeta zeros</strong>, normalised and mirrored. It activates only with <code>DECODIUM_FT8_PRIMESYNC_RIEMANN=1</code>; when off, the score is bit-for-bit identical to before.</p>
+<p>Monte Carlo test, 40,000 trials per class, uniform vs Riemann on the same data: almost no difference, AUC within 0.001, slightly favouring Riemann except for large drifts. Small, not a miracle — but it does not lose despite being sparser near zero. The condition for keeping it is the three-way FT8 A/B test: off, uniform V19, V19+Riemann. If it does not gain there at equal false positives, it gets removed, and we say so.</p>
+</div>
+</section>
+
+<section id="attivazione">
+<h2 data-it>Attivazione</h2><h2 data-en>Activation</h2>
+<pre><code>DECODIUM_FT8_PRIMESYNC_V19=1        <span data-it># PrimeSync V19</span><span data-en># PrimeSync V19</span>
+DECODIUM_FT8_PRIMESYNC_RIEMANN=1    <span data-it># + griglia Riemann (ricerca)</span><span data-en># + Riemann grid (research)</span></code></pre>
+<p class="note" data-it>Spento di default. FT8, profondità di decodifica ≥ 4, fuori dalle modalità speciali.</p>
+<p class="note" data-en>Off by default. FT8, decode depth ≥ 4, outside special modes.</p>
+</section>
+
+<section id="video">
+<h2>Video</h2>
+<div class="grid">
+<div class="card"><h3 data-it>PrimeSync spiegato — italiano</h3><h3 data-en>PrimeSync explained — Italian</h3>
+<video controls preload="metadata" src="PrimeSync-video-IT.mp4"></video>
+<p class="note" data-it>10 minuti: Costas, i quasi-decodificati, PrimeSync passo passo, le formule semplici, Riemann ricerca futura.</p>
+<p class="note" data-en>10 minutes: Costas, the almost-decoded, PrimeSync step by step, the simple formulas, Riemann as future research.</p></div>
+<div class="card"><h3>PrimeSync explained — English</h3>
+<video controls preload="metadata" src="PrimeSync-video-EN.mp4"></video>
+<p class="note">10 minutes: Costas, the almost-decoded, PrimeSync step by step, the simple formulas, Riemann as future research.</p></div>
+</div>
+</section>
+
+<section id="download">
+<h2>Download</h2>
+<p>
+<a class="btn" href="PrimeSync-Bollettino-Tecnico.pdf" data-it>Bollettino tecnico (PDF)</a>
+<a class="btn" href="PrimeSync-Bollettino-Tecnico.pdf" data-en>Technical bulletin (PDF)</a>
+<a class="btn alt" href="https://github.com/iu8lmc/Decodium-4.0-Core-Shannon/tree/ft8-primesync-v19" data-it>Codice: ramo ft8-primesync-v19</a>
+<a class="btn alt" href="https://github.com/iu8lmc/Decodium-4.0-Core-Shannon/tree/ft8-primesync-v19" data-en>Code: ft8-primesync-v19 branch</a>
+</p>
+<div class="card">
+<h3 data-it>Documenti</h3><h3 data-en>Documents</h3>
+<ul>
+<li><a href="PrimeSync-Bollettino-Tecnico.md" data-it>Bollettino tecnico con le formule (IT/EN)</a><a href="PrimeSync-Bollettino-Tecnico.md" data-en>Technical bulletin with the formulas (IT/EN)</a></li>
+<li><a href="PrimeSync-vs-Costas.md">PrimeSync vs Costas</a></li>
+<li><a href="PrimeSync-Riemann-ipotesi.md" data-it>Riemann e i primi: ipotesi di ricerca</a><a href="PrimeSync-Riemann-ipotesi.md" data-en>Riemann and primes: research hypothesis</a></li>
+<li><a href="PrimeSync-Riemann-codice.md" data-it>Variante Riemann nel codice, con tabella Monte Carlo</a><a href="PrimeSync-Riemann-codice.md" data-en>Riemann variant in the code, with Monte Carlo table</a></li>
+<li><a href="https://github.com/iu8lmc/Decodium-4.0-Core-Shannon/tree/ft8-primesync-v19/doc/primesync" data-it>Documenti sul ramo GitHub</a><a href="https://github.com/iu8lmc/Decodium-4.0-Core-Shannon/tree/ft8-primesync-v19/doc/primesync" data-en>Documents on the GitHub branch</a></li>
+</ul>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">
+<p><strong>Martino Merola IU8LMC</strong> · Decodium, con Salvatore Raccampo 9H1SR</p>
+<p data-it>PrimeSync Research — invenzione tecnica, misure alla mano. 73 de IU8LMC</p>
+<p data-en>PrimeSync Research — a technical invention, measurements in hand. 73 de IU8LMC</p>
+</div></footer>
+
+<script>
+function setLang(l){document.body.classList.toggle('en',l==='en');document.documentElement.lang=l;
+document.getElementById('bit').classList.toggle('on',l==='it');
+document.getElementById('ben').classList.toggle('on',l==='en');}
+// stylised waterfall: noise speckles + three Costas blocks (tones 3 1 4 0 6 5 2)
+(function(){var tones=[3,1,4,0,6,5,2],starts=[70,340,610],ns='http://www.w3.org/2000/svg';
+var noise=document.getElementById('noise');
+for(var i=0;i<420;i++){var r=document.createElementNS(ns,'rect');
+r.setAttribute('x',Math.random()*820);r.setAttribute('y',Math.random()*175);
+r.setAttribute('width',3+Math.random()*9);r.setAttribute('height',2);
+r.setAttribute('fill',['#123',' #1b3a5f','#274b73','#0e2a44'][i%4].trim());
+r.setAttribute('opacity',(0.25+Math.random()*0.6).toFixed(2));noise.appendChild(r);}
+starts.forEach(function(x0,b){var g=document.getElementById('b'+(b+1));
+tones.forEach(function(t,i){var r=document.createElementNS(ns,'rect');
+r.setAttribute('x',x0+i*26);r.setAttribute('y',150-t*19);r.setAttribute('width',20);r.setAttribute('height',7);
+r.setAttribute('rx',3);r.setAttribute('opacity',b===1?0.75:1);g.appendChild(r);});});})();
+</script>
+</body>
+</html>
