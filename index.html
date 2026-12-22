@@ -80,12 +80,12 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
 <div data-it>
 <p>Ogni trasmissione FT8 porta tre blocchi di sincronismo Costas, all'inizio, in mezzo e alla fine: la melodia di sette toni <strong>3-1-4-0-6-5-2</strong>, che non si allinea mai con se stessa spostata. Il ricevitore la cerca nel waterfall e trova insieme tempo e frequenza.</p>
 <p>Il punteggio classico somma solo le potenze e <strong>butta via la fase</strong>. Con deriva di frequenza o fading, un segnale vero può restare sotto soglia: candidato trovato, CRC sbagliato, messaggio perso. Sono i <em>quasi-decodificati</em>.</p>
-<p><strong>PrimeSync V19</strong> è un secondo tentativo selettivo, opt-in, che non tocca né la sequenza Costas né il percorso normale: raccoglie gli scartati per CRC con 6–14 riscontri Costas, ne riprova al massimo 48 in circa mezzo secondo, in un processo isolato, con un punteggio coerente che usa la fase: chiede se i tre blocchi raccontano la stessa storia di fase, con una deriva plausibile. Poi LDPC più forte, e aggiunge solo messaggi nuovi.</p>
+<p><strong>PrimeSync V19</strong> è un secondo tentativo selettivo, opt-in, che non tocca né la sequenza Costas né il percorso normale: raccoglie gli scartati per CRC con 6–21 riscontri Costas (priorità ai più alti), ne riprova al massimo 48 in circa mezzo secondo, in un processo isolato, con un punteggio coerente che usa la fase: chiede se i tre blocchi raccontano la stessa storia di fase, con una deriva plausibile. Poi LDPC più forte, e aggiunge solo messaggi nuovi.</p>
 </div>
 <div data-en>
 <p>Every FT8 transmission carries three Costas sync blocks — start, middle, end — the seven-tone melody <strong>3-1-4-0-6-5-2</strong>, which never aligns with itself when shifted. The receiver searches for it in the waterfall and finds time and frequency together.</p>
 <p>The classic score sums power only and <strong>throws phase away</strong>. With frequency drift or fading, a real signal can stay below threshold: candidate found, CRC failed, message lost. These are the <em>almost-decoded</em>.</p>
-<p><strong>PrimeSync V19</strong> is a selective, opt-in second attempt that touches neither the Costas sequence nor the normal path: it collects CRC-rejected candidates with 6–14 Costas matches, retries at most 48 of them in about half a second, in an isolated process, with a coherent score that uses phase — asking whether the three blocks tell the same phase story, with a plausible drift. Then stronger LDPC, and only new messages are added.</p>
+<p><strong>PrimeSync V19</strong> is a selective, opt-in second attempt that touches neither the Costas sequence nor the normal path: it collects CRC-rejected candidates with 6–21 Costas matches (highest first), retries at most 48 of them in about half a second, in an isolated process, with a coherent score that uses phase — asking whether the three blocks tell the same phase story, with a plausible drift. Then stronger LDPC, and only new messages are added.</p>
 </div>
 </section>
 
@@ -95,12 +95,26 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
 <tr><th></th><th data-it>Costas classico</th><th data-en>Classic Costas</th><th>PrimeSync V19</th></tr>
 <tr><td data-it>Sequenza toni</td><td data-en>Tone sequence</td><td>3-1-4-0-6-5-2</td><td data-it>la stessa</td><td data-en>the same</td></tr>
 <tr><td data-it>Punteggio</td><td data-en>Score</td><td data-it>somma delle potenze, fase buttata via</td><td data-en>power sum, phase discarded</td><td data-it>log-verosimiglianza coerente di fase, 17 pendenze, Bessel I₀</td><td data-en>coherent phase log-likelihood, 17 slopes, Bessel I₀</td></tr>
-<tr><td data-it>Candidati</td><td data-en>Candidates</td><td data-it>tutti</td><td data-en>all</td><td data-it>solo scartati CRC con 6–14 riscontri, max 48</td><td data-en>CRC-rejected only, 6–14 matches, max 48</td></tr>
+<tr><td data-it>Candidati</td><td data-en>Candidates</td><td data-it>tutti</td><td data-en>all</td><td data-it>solo scartati CRC con 6–21 riscontri, max 48</td><td data-en>CRC-rejected only, 6–21 matches, max 48</td></tr>
 <tr><td data-it>Attivazione</td><td data-en>Activation</td><td data-it>sempre</td><td data-en>always</td><td data-it>opt-in, FT8, profondità ≥ 4</td><td data-en>opt-in, FT8, depth ≥ 4</td></tr>
 <tr><td data-it>Costo e rischio</td><td data-en>Cost and risk</td><td data-it>perdere segnali al limite</td><td data-en>losing borderline signals</td><td data-it>≤ ~500 ms isolati; falsi positivi da misurare</td><td data-en>≤ ~500 ms isolated; false positives to be measured</td></tr>
 </table>
-<p class="note" data-it>Onestà prima di tutto: PrimeSync è un'invenzione tecnica da dimostrare con le misure, non una scoperta scientifica e non una sequenza di numeri primi. La prova A/B sugli stessi audio, PrimeSync acceso/spento, è in corso: guadagnate, perse e false, per SNR e deriva.</p>
-<p class="note" data-en>Honesty first: PrimeSync is a technical invention to be proven by measurement, not a scientific discovery and not a sequence of prime numbers. The A/B test on identical audio, PrimeSync on/off, is in progress: gained, lost and false decodes, by SNR and drift.</p>
+<p class="note" data-it>Onestà prima di tutto: PrimeSync è un'invenzione tecnica da dimostrare con le misure, non una scoperta scientifica e non una sequenza di numeri primi.</p>
+<h2 data-it>Le misure A/B (22 dicembre 2026)</h2>
+<table data-it><tr><th>Condizione</th><th>Risultato</th></tr>
+<tr><td>Come pushato (110 file sintetici)</td><td>non compilava; con patch minima prime_added=0/110: filtro 6–14 escludeva il candidato vero (matches=17 a −21 dB), deadline senza riserva</td></tr>
+<tr><td>Esplorativo (filtro 6–21, budget 5 s)</td><td>a −21 dB recuperate 2/8 perse dalla principale; 0 a −22/−23 dB; falsi positivi 0</td></tr>
+<tr><td>Correzioni applicate</td><td>originalMatches=nsync; filtro 6–21 con priorità; riserva 530 ms dentro maxDecodeMs</td></tr>
+<tr><td>Sottoinsieme −20/−21 dB, budget 500 ms, VM lenta</td><td>candidati in coda e retry avviato, ma 0,59–1,36 s/tentativo sulla VM: prime_added=0 per timeout; budget diagnostico 5 s: 2 recuperi a −21 dB</td></tr></table>
+<p class="note" data-it>Limiti: segnale sintetico singolo, campioni piccoli, tempi VM non rappresentativi del PC di stazione. Prossimo passo: A/B su catture reali in banda affollata.</p>
+<p class="note" data-en>Honesty first: PrimeSync is a technical invention to be proven by measurement, not a scientific discovery and not a sequence of prime numbers.</p>
+<h2 data-en>A/B measurements (22 December 2026)</h2>
+<table data-en><tr><th>Condition</th><th>Result</th></tr>
+<tr><td>As pushed (110 synthetic files)</td><td>did not compile; with minimal patch prime_added=0/110: 6–14 filter excluded the true candidate (matches=17 at −21 dB), no deadline reserve</td></tr>
+<tr><td>Exploratory (6–21 filter, 5 s budget)</td><td>at −21 dB recovered 2/8 lost by main path; 0 at −22/−23 dB; false positives 0</td></tr>
+<tr><td>Fixes applied</td><td>originalMatches=nsync; 6–21 filter with priority; 530 ms reserved inside maxDecodeMs</td></tr>
+<tr><td>Subset −20/−21 dB, 500 ms budget, slow VM</td><td>candidates queued and retry started, but 0.59–1.36 s/attempt on VM: prime_added=0 by timeout; diagnostic 5 s budget: 2 recoveries at −21 dB</td></tr></table>
+<p class="note" data-en>Limits: single synthetic signal, small samples, VM timings not representative of the station PC. Next step: A/B on real crowded-band captures.</p>
 </section>
 
 <section id="riemann">
