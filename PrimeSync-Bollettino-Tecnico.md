@@ -4,9 +4,9 @@
 
 > Costas trova il segnale. PrimeSync riprova quelli che Costas aveva quasi trovato.
 
-> **Nota contestuale (22 dicembre 2026).** Il 20 novembre 2026 Levent Alpöge (Anthropic) ha annunciato una dimostrazione dell'ipotesi di Riemann trovata lavorando con Claude, in Lean (~17 milioni di righe); il 21 novembre 2026 Lean FRO e Mathlib Initiative ne hanno dichiarato la correttezza con piena fiducia, ricompilazione indipendente anche al MIT; il metodo coprirebbe anche l'ipotesi generalizzata per funzioni L di Dirichlet. Fonti: [Scientific American](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/), [Techboom](https://techboom.net/ipotesi-riemann-claude/). Un mese dopo, la variante Riemann di PrimeSync porta gli zeri di zeta nel sincronismo FT8 in forma verificabile: contesto e tempismo, nessun legame dimostrato con la dimostrazione.
+> **Nota contestuale (aggiornata 23 dicembre 2026).** Il 20 novembre 2026 Levent Alpöge (Anthropic) ha pubblicato, lavorando con Claude, una dimostrazione in Lean dell'ipotesi di Riemann e della generalizzata per le funzioni L di Dirichlet; il 21 novembre 2026 le squadre Lean e Mathlib hanno dichiarato piena fiducia che enunciato e dimostrazione siano corretti, con verifiche indipendenti al MIT. Distinzione importante: è una **dimostrazione controllata dalla macchina**, ancora senza una versione leggibile per gli umani, e il Clay Institute non ha dato un verdetto. Fonti: [The Batch](https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude), [digest dell'Università di Campinas](https://www.cbg.ime.unicamp.br/GeometrIALab/en/blog/digest-november-2026/). Un mese dopo, la variante Riemann di PrimeSync porta gli zeri di zeta nel sincronismo FT8 in forma verificabile: contesto e tempismo, nessun legame dimostrato con la dimostrazione.
 >
-> **Context note (22 December 2026).** On 20 November 2026 Levent Alpöge (Anthropic) announced a proof of the Riemann hypothesis found working with Claude, in Lean (~17 million lines); on 21 November 2026 the Lean FRO and Mathlib Initiative stated full confidence in its correctness, with independent recompilation also at MIT; the method would also cover the generalized hypothesis for Dirichlet L-functions. Sources: [Scientific American](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/), [Techboom](https://techboom.net/ipotesi-riemann-claude/). One month later, PrimeSync's Riemann variant brings the zeta zeros into FT8 synchronisation in verifiable form: context and timing, no demonstrated link with the proof.
+> **Context note (updated 23 December 2026).** On 20 November 2026 Levent Alpöge (Anthropic) published, working with Claude, a Lean proof of the Riemann hypothesis and of the generalised hypothesis for Dirichlet L-functions; on 21 November 2026 the Lean and Mathlib teams stated full confidence that statement and proof are correct, with independent checks at MIT. An important distinction: it is a **machine-checked proof**, still without a human-readable version, and the Clay Institute has given no verdict. Sources: [The Batch](https://www.deeplearning.ai/the-batch/mathematical-hurdle-falls-to-claude), [University of Campinas digest](https://www.cbg.ime.unicamp.br/GeometrIALab/en/blog/digest-november-2026/). One month later, PrimeSync's Riemann variant brings the zeta zeros into FT8 synchronisation in verifiable form: context and timing, no demonstrated link with the proof.
 
 ## 1. Il sincronismo Costas classico (FT8)
 
@@ -132,6 +132,37 @@ Prova A/B controllata (22 dicembre 2026), stessi audio sintetici con verità di 
 - Riesecuzione sottoinsieme −20/−21 dB con le correzioni e budget di produzione (500 ms) su VM lenta (~1,5 core): i candidati veri ora entrano in coda e il retry parte, ma un tentativo costa 0,59–1,36 s sulla VM, quindi `prime_added=0` per timeout; con budget diagnostico 5 s gli stessi file −21 dB danno **2 recuperi** (t4, t7). Sul PC di stazione il costo per tentativo va rimisurato: se supera ~500 ms, il budget va alzato.
 - Limiti: singolo segnale sintetico, banda stretta, campioni piccoli (8 prove/punto), tempi VM non rappresentativi. Prossimo passo: A/B su catture reali in banda affollata.
 
+### 5.1 FT2 a cella fissa (Monte Carlo, 22 dicembre 2026)
+
+Nei repository di Martino non ci sono WAV FT2 e non sono state trovate registrazioni FT2 pubbliche scaricabili: **nessuna misura su audio FT2 reale**. Il punteggio V19 è stato portato alla geometria FT2 (4 blocchi sync × 4 simboli = 16 simboli sync, contro 21 in FT8; simbolo 24 ms, slot 3,75 s, stesso LDPC(174,91)) e misurato a cella fissa, falso allarme 1%, 200.000 celle per scenario (errore standard ≤0,11 punti). Probabilità di rilevamento:
+
+| SNR/simbolo | Scenario | Classico | V19 FT2 | V19+Riemann |
+|---|---|---|---|---|
+| −9 dB | allineata | 3,79% | 8,15% | 8,22% |
+| −6 dB | allineata | 9,13% | 23,20% | 23,36% |
+| −6 dB | pendenza comune | 9,39% | 18,76% | 18,80% |
+| −6 dB | indipendenti | 9,21% | 16,32% | 16,38% |
+| −6 dB | deriva residua 1 Hz | 9,28% | 22,90% | 23,04% |
+| −6 dB | deriva residua 3 Hz | 9,37% | 19,91% | 20,02% |
+| −3 dB | allineata | 29,53% | 61,82% | 62,04% |
+
+Lettura onesta: a −6 dB allineata il guadagno sul classico è +14,08 punti in FT2 contro +26,38 in FT8 (V19 FT8 37,91%): 16 simboli sync contro 21, meno energia coerente. Il vantaggio FT2 è fisico: a parità di deriva in Hz la pendenza di fase per simbolo è 6,67× minore (24 ms contro 160 ms); a deriva residua 3 Hz FT2 tiene 19,91% mentre FT8 crolla a 1,24%. Riemann su FT2: +0,02…+0,22 punti in quasi tutti gli scenari (−0,24 a deriva 6,63 Hz): effetto piccolo, da A/B, non un miglioramento annunciabile.
+
+**Limite dichiarato:** rilevamento a cella fissa ≠ messaggi decodificati. Il retry nel decoder FT2 non è stato portato: mancano raccolta candidati quasi-decodificati FT2, verifica del budget nello slot 3,75 s e WAV FT2 reali. Misura decisiva: catture FT2 in stazione + retry nel decoder, contando interventi/recuperi/falsi. Report completo: `primesync-ft2-misure-2026-12-22.md`.
+
+### 5.2 Sessione live in stazione (riferita da Martino, 22 dicembre 2026 pomeriggio)
+
+| Grandezza riferita | Valore |
+|---|---|
+| Funzionamento | 1 ora 47 minuti |
+| Cicli PrimeSync | 420 |
+| Candidati analizzati | 12.550 |
+| Messaggi recuperati | 4 |
+| Tempo medio per ciclo | 82,7 ms |
+| Timeout | 0 |
+
+Numeri **riferiti da Martino** dalla sua stazione, non ancora verificati da LMC nei log Decodium: dato di campo da confermare sui log, non misura A/B controllata e senza conteggio dei falsi positivi in questa comunicazione.
+
 ## 6. Riferimenti nel codice
 
 - `Detector/FtxSync.cpp` — `sync8_metric`, `ft8_v19_score`, `log_i0`
@@ -246,6 +277,37 @@ Controlled A/B test (22 December 2026), identical synthetic audio with ground tr
 - Fixes applied: 6–21 filter with priority to high matches; 530 ms reserved inside `maxDecodeMs` for the retry (total time unchanged); main deadline cleared before `recover()`.
 - Subset re-run at −20/−21 dB with fixes and production budget (500 ms) on a slow VM (~1.5 cores): true candidates now enter the queue and the retry starts, but one attempt costs 0.59–1.36 s on the VM, so `prime_added=0` by timeout; with a diagnostic 5 s budget the same −21 dB files give **2 recoveries** (t4, t7). Per-attempt cost must be re-measured on the station PC: if it exceeds ~500 ms, the budget must be raised.
 - Limits: single synthetic signal, narrow band, small samples (8 trials/point), VM timings not representative. Next step: A/B on real crowded-band captures.
+
+### 5.1 FT2 fixed-cell test (Monte Carlo, 22 December 2026)
+
+Martino's repositories contain no FT2 WAV files and no downloadable public FT2 recordings were found: **no measurement on real FT2 audio**. The V19 score was ported to FT2 geometry (4 sync blocks × 4 symbols = 16 sync symbols, vs 21 in FT8; 24 ms symbol, 3.75 s slot, same LDPC(174,91)) and measured on a fixed cell, 1% false alarm, 200,000 cells per scenario (standard error ≤0.11 points). Detection probability:
+
+| SNR/symbol | Scenario | Classic | V19 FT2 | V19+Riemann |
+|---|---|---|---|---|
+| −9 dB | aligned | 3.79% | 8.15% | 8.22% |
+| −6 dB | aligned | 9.13% | 23.20% | 23.36% |
+| −6 dB | common slope | 9.39% | 18.76% | 18.80% |
+| −6 dB | independent | 9.21% | 16.32% | 16.38% |
+| −6 dB | 1 Hz residual drift | 9.28% | 22.90% | 23.04% |
+| −6 dB | 3 Hz residual drift | 9.37% | 19.91% | 20.02% |
+| −3 dB | aligned | 29.53% | 61.82% | 62.04% |
+
+Honest reading: at −6 dB aligned the gain over classic is +14.08 points in FT2 vs +26.38 in FT8 (V19 FT8 37.91%): 16 sync symbols vs 21, less coherent energy. FT2's advantage is physical: for the same drift in Hz the phase slope per symbol is 6.67× smaller (24 ms vs 160 ms); at 3 Hz residual drift FT2 holds 19.91% while FT8 collapses to 1.24%. Riemann on FT2: +0.02…+0.22 points in almost all scenarios (−0.24 at 6.63 Hz drift): a small effect for A/B testing, not an announceable improvement.
+
+**Stated limit:** fixed-cell detection ≠ decoded messages. The retry has not been ported into the FT2 decoder: FT2 almost-decoded candidate collection, budget verification within the 3.75 s slot, and real FT2 WAVs are still missing. Decisive measurement: station FT2 captures + in-decoder retry, counting interventions/recoveries/false positives. Full report: `primesync-ft2-misure-2026-12-22.md`.
+
+### 5.2 Live station session (reported by Martino, afternoon of 22 December 2026)
+
+| Reported quantity | Value |
+|---|---|
+| Running time | 1 hour 47 minutes |
+| PrimeSync cycles | 420 |
+| Candidates analysed | 12,550 |
+| Messages recovered | 4 |
+| Mean time per cycle | 82.7 ms |
+| Timeouts | 0 |
+
+Figures **reported by Martino** from his station, not yet verified by LMC in the Decodium logs: field data to be confirmed against the logs, not a controlled A/B measurement, and with no false-positive count in this report.
 
 ## 6. Code references
 
