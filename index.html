@@ -47,6 +47,7 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
 <div class="links">
 <a href="#cosa" data-it>Cos'è</a><a href="#cosa" data-en>What it is</a>
 <a href="#confronto" data-it>Confronto</a><a href="#confronto" data-en>Comparison</a>
+<a href="#stato-arte" data-it>Stato dell'arte</a><a href="#stato-arte" data-en>State of the art</a>
 <a href="#riemann">Riemann</a>
 <a href="#video">Video</a>
 <a href="#download">Download</a>
@@ -159,6 +160,28 @@ footer{border-top:1px solid var(--line);margin-top:50px;padding:28px 0 44px;colo
 
 </section>
 
+<section id="stato-arte">
+<h2 data-it>Confronto stato dell'arte (23 dicembre 2026)</h2><h2 data-en>State-of-the-art comparison (23 December 2026)</h2>
+<div data-it>
+<p><strong>Verdetto in una frase.</strong> PrimeSync è un secondo tentativo selettivo che, in prove live del 23 dicembre 2026, ha recuperato messaggi FT8 veri che il decoder principale aveva scartato. Ogni suo componente singolo esiste già nella letteratura e nei decoder noti (WSJT-X, JTDX, MSHV, WSJT-X Improved, ft8_lib); la combinazione come stadio separato post-scarto non risulta documentata nei decoder FT8 pubblici esaminati. Primato mondiale, percentuale di guadagno e superiorità sugli altri decoder <strong>non sono dimostrati</strong>: servono prove A/B sullo stesso audio.</p>
+<table><tr><th>Blocco live FT8 20 m</th><th>Recuperi PrimeSync</th><th>Evidenza</th></tr>
+<tr><td>ON, 5 minuti</td><td>+8 messaggi veri</td><td>DL2BS, LZ2EW, PC6REMOTE, F5MOO; log 273→281</td></tr>
+<tr><td>OFF, 5 minuti</td><td>0</td><td>log fermo a 281 mentre Decodium decodificava</td></tr>
+<tr><td>ON successivo</td><td>+7 messaggi veri</td><td>R7OV, DL3CY, RD7LC, PH26XMAS, EX7CQ; totale log 288</td></tr></table>
+<p><strong>Provato:</strong> in live PrimeSync recupera messaggi veri scartati dal decoder principale. <strong>Probabile:</strong> la combinazione post-scarto è nuova tra i decoder pubblici esaminati, i componenti singoli no. <strong>Da dimostrare:</strong> guadagno percentuale, unicità rispetto a WSJT-X/JTDX/Improved sullo stesso audio, tasso di falsi, primato o novità legale.</p>
+<p><a class="btn" href="PrimeSync-Confronto-Stato-Arte.pdf">Documento completo (PDF, italiano, 10 pagine)</a> <a class="btn alt" href="PrimeSync-Confronto-Stato-Arte.md">Sintesi completa IT/EN</a></p>
+</div>
+<div data-en>
+<p><strong>Verdict in one sentence.</strong> PrimeSync is a selective second attempt that, in live tests on 23 December 2026, recovered real FT8 messages the main decoder had rejected. Every single component already exists in the literature and in known decoders (WSJT-X, JTDX, MSHV, WSJT-X Improved, ft8_lib); the combination as a separate post-rejection stage is not documented in the public FT8 decoders examined. A world first, a percentage gain and superiority over other decoders are <strong>not demonstrated</strong>: same-audio A/B tests are needed.</p>
+<table><tr><th>Live block, FT8 20 m</th><th>PrimeSync recoveries</th><th>Evidence</th></tr>
+<tr><td>ON, 5 minutes</td><td>+8 real messages</td><td>DL2BS, LZ2EW, PC6REMOTE, F5MOO; log 273→281</td></tr>
+<tr><td>OFF, 5 minutes</td><td>0</td><td>log stuck at 281 while Decodium kept decoding</td></tr>
+<tr><td>Next ON</td><td>+7 real messages</td><td>R7OV, DL3CY, RD7LC, PH26XMAS, EX7CQ; log total 288</td></tr></table>
+<p><strong>Proven:</strong> live, PrimeSync recovers real messages rejected by the main decoder. <strong>Probable:</strong> the post-rejection combination is new among the public decoders examined; the single components are not. <strong>To be demonstrated:</strong> percentage gain, uniqueness versus WSJT-X/JTDX/Improved on the same audio, false-decode rate, any first or legal novelty.</p>
+<p><a class="btn" href="PrimeSync-Confronto-Stato-Arte.md">Complete summary IT/EN</a> <a class="btn alt" href="PrimeSync-Confronto-Stato-Arte.pdf">Full document (PDF, Italian, 10 pages)</a></p>
+</div>
+</section>
+
 <section id="riemann">
 <h2 data-it>La variante Riemann, opt-in</h2><h2 data-en>The Riemann variant, opt-in</h2>
 <div data-it>
@@ -209,6 +232,7 @@ DECODIUM_FT8_PRIMESYNC_RIEMANN=1    <span data-it># + griglia Riemann (ricerca)<
 <ul>
 <li><a href="PrimeSync-Bollettino-Tecnico.md" data-it>Bollettino tecnico con le formule (IT/EN)</a><a href="PrimeSync-Bollettino-Tecnico.md" data-en>Technical bulletin with the formulas (IT/EN)</a></li>
 <li><a href="PrimeSync-vs-Costas.md">PrimeSync vs Costas</a></li>
+<li><a href="PrimeSync-Confronto-Stato-Arte.pdf" data-it>Confronto stato dell'arte FT8 (PDF, 23 dicembre 2026)</a><a href="PrimeSync-Confronto-Stato-Arte.md" data-en>FT8 state-of-the-art comparison, complete summary IT/EN (23 December 2026)</a></li>
 <li><a href="PrimeSync-Riemann-ipotesi.md" data-it>Riemann e i primi: ipotesi di ricerca</a><a href="PrimeSync-Riemann-ipotesi.md" data-en>Riemann and primes: research hypothesis</a></li>
 <li><a href="primesync-ft2-misure-2026-12-22.md" data-it>Misure FT2 a cella fissa e limiti (22 dicembre 2026)</a><a href="primesync-ft2-misure-2026-12-22.md" data-en>FT2 fixed-cell measurements and limits (22 December 2026)</a></li>
 <li><a href="PrimeSync-Riemann-codice.md" data-it>Variante Riemann nel codice, con tabella Monte Carlo</a><a href="PrimeSync-Riemann-codice.md" data-en>Riemann variant in the code, with Monte Carlo table</a></li>
